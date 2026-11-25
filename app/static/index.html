@@ -6,6 +6,8 @@
 <title>NyayaSeal — Provably authentic legal documents</title>
 <meta name="description" content="Seal a legal document by its content hash, verify it in one click, and audit every step. Hash = address.">
 <link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="/static/hero3d.js"></script>
 </head>
 <body>
 <nav class="top" aria-label="Sections">
@@ -32,6 +34,14 @@
     <div class="stat"><b id="stat-docs">…</b><span>documents sealed</span></div>
     <div class="stat"><b id="stat-verifies">…</b><span>verifications logged</span></div>
     <div class="stat"><b id="stat-chain">…</b><span>audit chain</span></div>
+  </div>
+  <!-- First-load 3D signature (J8): real Three.js stack of the vault's own
+       sealed documents, drawn on load with no click. -->
+  <div class="hero3d" id="hero3d">
+    <canvas id="hero3d-canvas" width="640" height="320" role="img" aria-label="3D stack of sealed documents. Each card is a sealed record from the vault, linked by its hash chain. Drag to rotate, click a card to open it in the vault."></canvas>
+    <p class="hero3d-fallback" id="hero3d-fallback" hidden>The vault's sealed documents, hash-chained — see §03 The vault below.</p>
+    <p class="hint" id="hero3d-caption">Loading the sealed stack…</p>
+    <p class="scroll-cue"><a href="#seal">Scroll ↓ — seal a document, verify one, open the vault</a></p>
   </div>
 </header>
 
