@@ -199,3 +199,11 @@ footer a{color:var(--warn)}
   .vault-scene{min-height:300px}
   nav.top .inner{gap:8px}
 }
+/* --- walk gallery (winner pass, append-only) --- */
+.walk-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.walk-grid{grid-template-columns:1fr}}
+.walk-grid figure{margin:0;border:3px solid var(--ink);background:#fff;
+  box-shadow:6px 6px 0 var(--ink);padding:12px}
+.walk-grid img{width:100%;height:auto;display:block;border:2px solid var(--ink)}
+.walk-grid figcaption{margin-top:10px;font-size:.92rem;line-height:1.45}
+.walk-grid figcaption b{display:block;margin-bottom:4px}

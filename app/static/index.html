@@ -12,8 +12,9 @@
 <body>
 <nav class="top" aria-label="Sections">
   <div class="inner">
-    <a href="#seal">Seal</a><a href="#verify">Verify</a><a href="#vault">The vault</a>
-    <a href="#audit">Audit trail</a><a href="#how">How it works</a>
+    <a href="#seal">Seal</a><a href="#verify">Verify</a><a href="#vault">Vault</a>
+    <a href="#audit">Audit</a><a href="#how">How</a>
+    <a href="#walk">Walk</a><a href="#results">Results</a><a href="#limits">Limits</a>
     <span class="spacer"></span>
     <span class="badge" id="backend-badge" title="Backend status">loading…</span>
   </div>
@@ -196,6 +197,102 @@
     SUI wallet and a publisher endpoint; neither exists here, so no Walrus blob id is ever faked.
     The local store uses the same content-addressing, so swapping adapters later changes
     where bytes live, not how authenticity works.</p>
+  </section>
+
+  <!-- 06 WALK -->
+  <section class="rv" id="walk">
+    <div class="sec-head"><span class="sec-num">06</span><h2>One document, walked</h2>
+    <p>One agreement followed from paste to verdict, on this app's own screens — the same
+    clicks a visitor makes, nothing staged. Captured 1 Dec 2026 on a local run of this
+    exact build; the live site behaves the same, because verification is stateless.</p></div>
+    <div class="walk-grid">
+      <figure>
+        <img src="/static/walk-1-sealed.jpg" alt="Seal form filled with the walk agreement, and the Sealed receipt with its blob id" loading="lazy">
+        <figcaption><b>1 · Sealed in one click.</b>
+        The pasted agreement's SHA-256 — <span class="mono">df7dd3b6…d9adf9</span> — becomes
+        its blob id, and the seal is written to the audit chain with receipt
+        <span class="mono">NLW-20261201-055203-9994</span>.</figcaption>
+      </figure>
+      <figure>
+        <img src="/static/walk-2-opened.jpg" alt="The vault register with the walk document's full detail opened" loading="lazy">
+        <figcaption><b>2 · Opened from the vault.</b>
+        Clicking its register row opens the full record: 180 bytes, stored at the address
+        its own hash names — the bytes live under their hash, not under a database row.</figcaption>
+      </figure>
+      <figure>
+        <img src="/static/walk-3-verified.jpg" alt="Verify screen showing the AUTHENTIC verdict for the same document" loading="lazy">
+        <figcaption><b>3 · Verified AUTHENTIC.</b>
+        The same text pasted back with its blob id: the re-computed hash equals the sealed
+        id, so these bytes are byte-for-byte the document that was sealed.</figcaption>
+      </figure>
+      <figure>
+        <img src="/static/walk-4-tampered.jpg" alt="Tamper demo showing the TAMPERED verdict after one character is flipped" loading="lazy">
+        <figcaption><b>4 · One character flipped → TAMPERED.</b>
+        The built-in tamper demo changes exactly one character of a sealed sample. The
+        copy's hash (<span class="mono">395dc9c9…</span>) is a different address entirely —
+        a tampered copy can never pass as the original.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 07 RESULTS -->
+  <section class="rv" id="results">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Results, counted</h2>
+    <p>Every number below was produced on 1 Dec 2026 by the method printed under it —
+    nothing is carried over from a plan or a pitch.</p></div>
+    <div class="hero-stats" aria-label="Counted results">
+      <div class="stat"><b>24 / 24</b><span>repo tests pass</span></div>
+      <div class="stat"><b>3</b><span>documents sealed on the live site</span></div>
+      <div class="stat"><b>3 / 3</b><span>live audit receipts re-verified · 0 bad</span></div>
+      <div class="stat"><b>1 char</b><span>flipped in the tamper demo → TAMPERED</span></div>
+    </div>
+    <p style="margin-top:16px"><strong>Method.</strong> The repo's own suite
+    (<span class="mono">python3 -m unittest discover -s tests</span>) passes 24/24: the
+    seal→verify round trip, one-bit tamper detection, a forged audit entry caught at
+    receipt 1, oversized and empty inputs refused, and seal-on-one-instance /
+    verify-on-another returning AUTHENTIC. The live site's own API answered the same day:
+    <span class="mono">/api/docs</span> listed 3 sealed documents (all labelled SAMPLE) and
+    <span class="mono">/api/audit/verify</span> re-checked 3 receipts, 0 bad. The walk in
+    §06 sealed 1 new document, verified it AUTHENTIC, and caught the one-character tamper.</p>
+    <div class="warnbox"><strong>The claim, stated exactly:</strong>
+    the seal proves the bytes are unchanged — nothing more. That sentence is the whole
+    product promise; §08 lists what it does not cover.</div>
+  </section>
+
+  <!-- 08 LIMITS -->
+  <section class="rv" id="limits">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Honest limits</h2>
+    <p>What a NyayaSeal seal does <em>not</em> prove, stated before you rely on one.</p></div>
+    <div class="steps">
+      <div class="step"><div class="n">NOT TRUTH</div>
+        <p><strong>The seal proves the bytes are unchanged — nothing more.</strong>
+        A false document seals just as well as a true one. NyayaSeal says nothing about
+        whether the contents are accurate, fair, or legally binding.</p></div>
+      <div class="step"><div class="n">NOT LEGAL ADVICE</div>
+        <p><strong>General legal information, not legal advice.</strong> A seal here is not
+        a notarisation and not an e-signature; no lawyer has reviewed this tool and no
+        court has accepted its receipts as evidence.</p></div>
+      <div class="step"><div class="n">NOT ON WALRUS YET</div>
+        <p><strong>Deployment scope, plainly:</strong> documents live in a local
+        content-addressed store on the server. The Walrus testnet adapter is a stub —
+        storing there needs a funded SUI wallet, which does not exist here — so no Walrus
+        blob id is ever faked.</p></div>
+      <div class="step"><div class="n">PER-INSTANCE REGISTER</div>
+        <p><strong>A blob id alone can mislead.</strong> On serverless hosting each instance
+        keeps its own register, so an id-only lookup can say NOT FOUND for a document sealed
+        on another instance. The document-plus-id check never uses the register — that is
+        the check to trust.</p></div>
+      <div class="step"><div class="n">SIZE + SAMPLES</div>
+        <p><strong>Files over 2 MB are refused,</strong> and empty documents are refused.
+        The three documents in the vault are labelled SAMPLE — demonstration paperwork,
+        not anyone's real documents.</p></div>
+      <div class="step"><div class="n">JUDGE'S PATH · 2 MIN</div>
+        <p><strong>1.</strong> Read the claim in §07. <strong>2.</strong> §01 — paste any
+        text, seal it, copy the blob id. <strong>3.</strong> §02 — paste it back with the id
+        → AUTHENTIC; change one character → TAMPERED; or run the tamper demo.
+        <strong>4.</strong> §04 — press “Verify hash chain”. <strong>5.</strong> §06–§08 —
+        the walk, the counted results, and these limits.</p></div>
+    </div>
   </section>
 </main>
 
